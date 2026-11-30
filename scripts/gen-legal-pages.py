@@ -49,6 +49,15 @@ _trame/legacy/gen-legal-pages-7sites-2026-10-06.py.
 """
 import os
 import re
+
+def bandeau_h1(body):
+    """Bandeau unique (recette du 2026-11-28) : le h1 sort de la prose et va dans le bandeau de BaseLayout."""
+    m = re.match(r'    <h1>(.*?)</h1>\n', body)
+    if not m:
+        return '  <div class="prose prose-slate max-w-none">\n' + body
+    return ('  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">' + m.group(1) + '</h1></header>\n'
+            '  <div class="prose prose-slate max-w-none">\n' + body[m.end():])
+
 import sys
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -704,7 +713,7 @@ def page(lang, kind, region, depth, body):
             "     les marqueurs site:debut et site:fin. */}\n"
             "<PageLayout title={title} description={description} lang={lang} noindex={true} "
             f"breadcrumbs={{[{{ label: '{bc}' }}]}} showAuthor={{false}}>\n"
-            '  <div class="prose prose-slate max-w-none">\n' + body + "\n  </div>\n</PageLayout>\n")
+            + bandeau_h1(body) + "\n  </div>\n</PageLayout>\n")
 
 
 def bloc_site(ancien):

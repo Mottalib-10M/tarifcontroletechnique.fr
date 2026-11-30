@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'fr';
 ---
 <PageLayout title={`Charte éditoriale – ${SITE_NAMES[lang]}`} description="D’où viennent les prix du contrôle technique publiés ici, qui en répond, à quel rythme ils sont relus, et ce qui se passe quand un prix ou une règle de date est signalé faux." lang={lang} noindex={true} breadcrumbs={[{ label: 'Charte éditoriale' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Charte éditoriale et politique de correction</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Charte éditoriale et politique de correction</h1>
     <p>Un prix périmé envoie un automobiliste dans un centre plus cher qu’annoncé ; une date de contre-visite fausse lui fait repasser un contrôle complet. Voici d’où viennent nos données et ce que nous faisons quand l’une d’elles est fausse.</p>
     <h2>Responsabilité</h2><p>{AUTHOR_NAME} répond de chaque médiane affichée, de chaque règle de date et de chaque calcul des outils. Un prix ou une règle qui ne correspond pas à la source se signale à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Sources primaires uniquement</h2>

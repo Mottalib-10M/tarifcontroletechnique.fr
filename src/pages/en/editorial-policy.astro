@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the contrôle technique prices published here come from, who answers for them, how often they are reread, and what happens when a price or date rule is reported wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Editorial and corrections policy</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial and corrections policy</h1>
     <p>An out-of-date price sends a driver to a centre dearer than advertised; a wrong re-inspection date makes them pay for a full test again. Here is where our data comes from and what we do when any of it is wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every median shown, every date rule and every calculation in the tools. A price or rule that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Primary sources only</h2>

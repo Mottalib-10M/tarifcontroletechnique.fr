@@ -100,7 +100,7 @@ export default function CentresTool({ lang: l, id, lieu: lieu0, initial, refs, t
           </ul>
         )}
       </div>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+      <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
         <SelectField id={`${id}-veh`} label={T(l, 'Véhicule', 'Vehicle')} value={key} onChange={(v) => { setKey(v as Key); charger(); }} options={options} />
         <SelectField id={`${id}-rayon`} label={T(l, 'Autour, à vol d’oiseau', 'Distance, as the crow flies')} value={String(rayon)} onChange={(v) => { setRayon(Number(v)); charger(); }} options={RAYONS.map((r) => ({ value: String(r), label: `${r} km` }))} />
       </div>

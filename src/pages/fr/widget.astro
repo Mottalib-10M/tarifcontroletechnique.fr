@@ -7,7 +7,7 @@ const lang = 'fr';
 const code = `<iframe src="${SITE_URL}/embed/prix-controle-technique/" title="Prix du contrôle technique près de chez vous" width="100%" height="1100" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Intégrer le comparateur des prix du contrôle technique" description="Intégrez gratuitement le comparateur des prix du contrôle technique en iframe : un code à copier, sans inscription ni cookie, prix déclarés mis à jour chaque jour." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Intégrer le comparateur</h1>
     <p class="mt-3 text-lg text-navy-700">Un code à copier, sans inscription ni frais. Associations d’automobilistes, clubs de motards et rédactions locales l’installent en une minute.</p>
   </header>

@@ -41,17 +41,14 @@ export default function DeptTool({ lang: l, id = 'dep', defaultKey = 'e', defaul
 
   const form = (
     <>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+      <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
         <SelectField id={`${id}-dep`} label={T(l, 'Département', 'Département')} value={dep} onChange={setDep} options={deps} />
         <SelectField id={`${id}-veh`} label={T(l, 'Véhicule', 'Vehicle')} value={key} onChange={(v) => setKey(v as Key)} options={options} />
       </div>
       <Note>{T(l, `Médiane des prix que chaque centre du département déclare à la DGCCRF, fichier du ${displayDate(DM.fichier, 'fr-FR')}.`, `Median of the prices each centre in the département declares to the DGCCRF, file of ${displayDate(DM.fichier, 'en-GB')}.`)}</Note>
     </>
   );
-  const result = x ? (
-    <>
-      <Head label={T(l, `Prix médian · ${veh.court.fr} · ${DEPARTEMENTS[dep]}`, `Median price · ${veh.court.en} · ${DEPARTEMENTS[dep]}`)} value={formatMoney(x.med, 0, l)}
-        sub={T(l, `${pos}e département le moins cher sur ${rows.length}`, `${pos}${pos === 1 ? 'st' : pos === 2 ? 'nd' : pos === 3 ? 'rd' : 'th'} cheapest of ${rows.length} départements`)} />
+  const detail = x ? (
       <Rows rows={[
         [T(l, 'Écart avec la médiane nationale', 'Gap with the national median'), `${x.med >= nat ? '+' : ''}${formatPercent(ecart(x.med, nat), 0, l)} (${formatMoney(nat, 0, l)})`],
         [T(l, 'Centres agréés (voitures et deux-roues)', 'Approved centres (cars and two-wheelers)'), String(x.n)],
@@ -59,13 +56,18 @@ export default function DeptTool({ lang: l, id = 'dep', defaultKey = 'e', defaul
         ...(x.cvMax != null ? [[T(l, 'Contre-visite voiture, mini et maxi médians', 'Car re-inspection, median low and high'), `${formatMoney(x.cvMin ?? 0, 0, l)} – ${formatMoney(x.cvMax, 0, l)}`] as [string, string]] : []),
         [T(l, 'Centres à contre-visite gratuite possible', 'Centres with a possible free re-inspection'), formatPercent(x.gratuit, 0, l)],
       ]} />
+  ) : null;
+  const result = x ? (
+    <>
+      <Head label={T(l, `Prix médian · ${veh.court.fr} · ${DEPARTEMENTS[dep]}`, `Median price · ${veh.court.en} · ${DEPARTEMENTS[dep]}`)} value={formatMoney(x.med, 0, l)}
+        sub={T(l, `${pos}e département le moins cher sur ${rows.length}`, `${pos}${pos === 1 ? 'st' : pos === 2 ? 'nd' : pos === 3 ? 'rd' : 'th'} cheapest of ${rows.length} départements`)} />
       <MethodLink href={methodHref} lang={l} />
     </>
   ) : <Head label={T(l, 'Aucun centre ne déclare ce véhicule ici', 'No centre declares this vehicle here')} value="—" />;
 
   return (
     <div>
-      <Shell id={id} form={form} result={result} />
+      <Shell id={id} form={form} result={result} detail={detail} />
       <div data-chrome className="not-prose mt-4 overflow-x-auto rounded-xl border border-navy-200">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-200 bg-navy-50 px-4 py-2 text-sm">
           <p className="font-semibold text-navy-900">{T(l, `Les ${rows.length} départements, ${veh.court.fr}`, `All ${rows.length} départements, ${veh.court.en}`)}</p>

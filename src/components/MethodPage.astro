@@ -29,7 +29,7 @@ const ex3 = M.premierControleDeuxRoues('2023-03-11');
 const premier = H[0];
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: fr ? 'Accueil' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {fr ? (
   <div class="prose prose-slate max-w-none">
     <p>Tout le site repose sur un seul fichier : le jeu de données « Prix des contrôles techniques », dans lequel chaque centre agréé déclare ses tarifs et que l’administration publie sur data.gouv.fr sous Licence Ouverte 2.0. Aucun prix n’est tapé à la main dans une page : les textes citent les chiffres que calcule le script de mise à jour, et changent avec eux.</p>

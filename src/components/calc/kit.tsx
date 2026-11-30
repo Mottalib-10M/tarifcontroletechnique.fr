@@ -8,7 +8,9 @@ export const eur = (x: number, l: L, d = 0) => formatMoney(x, d, l);
 /** Le chiffre clé du résultat, remonté par <Head> pour la barre collante du téléphone. */
 const KeyFigure = createContext<((k: { label: string; value: string }) => void) | null>(null);
 
-export function Shell({ form, result, id }: { form: ReactNode; result: ReactNode; id: string }) {
+/** detail : lignes du résultat posées sous les deux colonnes ; à côté d'un formulaire court (deux listes), elles
+ *  laissaient 265 px de vide sous les champs (prix par département, 2026-11-30). */
+export function Shell({ form, result, id, detail }: { form: ReactNode; result: ReactNode; id: string; detail?: ReactNode }) {
   // Téléphone : tant que la carte du résultat est sous l'écran, une barre en bas montre le chiffre
   // clé (RECETTE §5, 2026-10-11). Rendue côté client seulement : aucun texte en double dans le HTML.
   const card = useRef<HTMLDivElement>(null);
@@ -27,6 +29,7 @@ export function Shell({ form, result, id }: { form: ReactNode; result: ReactNode
         <form onSubmit={(e) => e.preventDefault()} className="space-y-5">{form}</form>
         <div ref={card} aria-live="polite" data-resultat className="mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0"><KeyFigure.Provider value={setKey}>{result}</KeyFigure.Provider></div>
       </div>
+      {detail && <div aria-live="polite" data-detail className="mt-4 rounded-xl border border-accent-200 bg-accent-50/60 px-4 pb-3 sm:px-5">{detail}</div>}
       {below && key && (
         <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => card.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           className="fixed inset-x-0 bottom-0 z-40 flex items-baseline justify-between gap-3 border-t border-accent-200 bg-accent-50 px-4 py-3 text-left shadow-lg lg:hidden">

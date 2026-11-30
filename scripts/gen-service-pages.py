@@ -8,6 +8,15 @@ Impressum / Confidentialité / Contact ») et §2.6 exige la traçabilité édit
 """
 import os, re, sys
 
+def bandeau_h1(body):
+    """Bandeau unique (recette du 2026-11-28) : le h1 sort de la prose et va dans le bandeau de BaseLayout."""
+    m = re.match(r'    <h1>(.*?)</h1>\n', body)
+    if not m:
+        return '  <div class="prose prose-slate max-w-none">\n' + body
+    return ('  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">' + m.group(1) + '</h1></header>\n'
+            '  <div class="prose prose-slate max-w-none">\n' + body[m.end():])
+
+
 # Ancien générateur (vague 2). Depuis la décision du 2026-10-17 (GA4 avec cookies), la page cookies
 # d'un site se fait avec gen-legal-pages.py, qui dit vrai avec ou sans GA4_ID.
 # Règle du 2026-10-06 : aucun cookie, aucun bandeau, ni Google Analytics ni publicité ;
@@ -630,7 +639,7 @@ def render(site, lang, kind, cfg, routes_path):
         f"const description = '{desc.replace(chr(39), chr(92)+chr(39))}';\n---\n"
         f"<PageLayout title={{title}} description={{description}} lang={{lang}} noindex={{true}} "
         f"breadcrumbs={{[{{ label: '{bc}' }}]}} showAuthor={{false}}>\n"
-        "  <div class=\"prose prose-slate max-w-none\">\n" + body + "\n  </div>\n</PageLayout>\n")
+        + bandeau_h1(body) + "\n  </div>\n</PageLayout>\n")
 
 
 written = 0

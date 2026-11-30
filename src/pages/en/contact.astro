@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Tarif Contrôle Technique: report a price that does not match a centre’s display, a closed centre, a question on the method, or embed the price finder." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no phone line and we call nobody back: this site sells nothing.</p>
     <h2>Report an error</h2>
     <p>For a price, give the centre, its town and the price displayed at its desk or on its website. We do not edit the government file: a confirmed gap is reported, and the centre can update its declaration. For a date rule, attach the Service Public page or text that contradicts it. For a calculation, paste the tool’s share link: it carries your choices, nothing else. The procedure is in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
