@@ -6,6 +6,7 @@ export default defineGuide({
   id: 'defaillances-controle-technique',
   group: 'regles',
   order: 7,
+  dateTexte: true,
   mini: 'contreVisite',
   related: ['contre-visite', 'quand-faire-controle-technique', 'controle-technique-vente', 'controle-technique-pas-cher', 'controle-technique-electrique'],
   sources: ['spVoiture', 'arrete1991', 'codeR323', 'spDeuxRoues', 'histovec'],

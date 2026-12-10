@@ -3,6 +3,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export const iso = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
 export const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number); return { y, m, d }; };
 const dim = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+/** Dernier jour du mois : un formulaire qui ne demande que le mois calcule au plus tard, sans annoncer une limite trop tôt. */
+export const finMois = (y: number, m: number) => iso(y, m, dim(y, m));
 /** Ajoute des mois ; le jour est ramené au dernier jour du mois s'il n'existe pas (31 → 30). */
 export function addMonths(s: string, n: number): string {
   const { y, m, d } = parse(s);

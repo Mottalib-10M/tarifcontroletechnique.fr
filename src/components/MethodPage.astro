@@ -6,7 +6,7 @@ import { P } from '../lib/engine/params';
 import * as M from '../lib/engine/index';
 import { formatMoney, formatPercent, formatNumber, displayDate } from '../lib/format';
 import { breadcrumbSchema, webPageSchema } from '../lib/seo';
-import { LAST_UPDATED, CONTACT_EMAIL } from '../data/site-config';
+import { LAST_UPDATED, CONTACT_EMAIL, DATE_TEXTE } from '../data/site-config';
 import S from '../data/ct/stats.json';
 import H from '../data/ct/historique.json';
 interface Props { lang: Locale }
@@ -28,7 +28,7 @@ const ex2 = M.apresDefavorable('2026-01-15', 'S');
 const ex3 = M.premierControleDeuxRoues('2023-03-11');
 const premier = H[0];
 ---
-<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: fr ? 'Accueil' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+<PageLayout dateMaj={DATE_TEXTE} title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang, modifie: DATE_TEXTE }), breadcrumbSchema([{ name: fr ? 'Accueil' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
   <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {fr ? (
   <div class="prose prose-slate max-w-none">

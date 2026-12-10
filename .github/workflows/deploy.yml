@@ -11,7 +11,7 @@ on:
     branches: ['main']
   workflow_dispatch:
   schedule:
-    - cron: '20 5 * * *'
+    - cron: '20 5,13 * * *'
 
 permissions:
   contents: write

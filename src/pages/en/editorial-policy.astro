@@ -1,10 +1,10 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, DATE_TEXTE, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
-<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the contrôle technique prices published here come from, who answers for them, how often they are reread, and what happens when a price or date rule is reported wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+<PageLayout dateMaj={DATE_TEXTE} title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the contrôle technique prices published here come from, who answers for them, how often they are reread, and what happens when a price or date rule is reported wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
   <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Editorial and corrections policy</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>An out-of-date price sends a driver to a centre dearer than advertised; a wrong re-inspection date makes them pay for a full test again. Here is where our data comes from and what we do when any of it is wrong.</p>
@@ -23,6 +23,6 @@ const lang = 'en';
     <h2>Handling errors</h2>
     <ol><li>Check against the primary source.</li><li>Fix the code or parameters and add a test; a wrong price in the government file is reported, not rewritten.</li><li>New date on the pages concerned.</li></ol>
     <h2>Independence</h2><p>No commercial link with any centre, network or booking platform. The list is ordered by price, then distance. Any commercial relationship would be stated in the text.</p>
-    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {DATE_TEXTE}.</p>
   </div>
 </PageLayout>

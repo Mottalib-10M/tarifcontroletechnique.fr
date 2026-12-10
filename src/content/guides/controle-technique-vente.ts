@@ -6,6 +6,7 @@ export default defineGuide({
   id: 'controle-technique-vente',
   group: 'regles',
   order: 6,
+  dateTexte: true,
   mini: 'vente',
   related: ['contre-visite', 'quand-faire-controle-technique', 'controle-technique-pas-cher', 'defaillances-controle-technique', 'departements'],
   sources: ['spVente', 'spCession', 'spDeuxRoues', 'histovec', 'dataset'],

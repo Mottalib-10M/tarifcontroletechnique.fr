@@ -1,13 +1,13 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { LAST_UPDATED, AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { LAST_UPDATED, AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE, DATE_TEXTE } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
 import { displayDate, formatNumber } from '../../lib/format';
 import S from '../../data/ct/stats.json';
 const lang = 'en';
 ---
-<PageLayout title="Tarif Contrôle Technique: who compares prices in France" description="Who publishes Tarif Contrôle Technique, why a neutral comparison of French prices, where the prices of 6,000 centres come from and how to report a wrong one." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+<PageLayout dateMaj={DATE_TEXTE} title="Tarif Contrôle Technique: who compares prices in France" description="Who publishes Tarif Contrôle Technique, why a neutral comparison of French prices, where the prices of 6,000 centres come from and how to report a wrong one." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
   <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Tarif Contrôle Technique</h1></header>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>

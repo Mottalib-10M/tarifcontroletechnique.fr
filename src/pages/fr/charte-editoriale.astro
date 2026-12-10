@@ -1,10 +1,10 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { AUTHOR_NAME, CONTACT_EMAIL, DATE_TEXTE, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'fr';
 ---
-<PageLayout title={`Charte éditoriale – ${SITE_NAMES[lang]}`} description="D’où viennent les prix du contrôle technique publiés ici, qui en répond, à quel rythme ils sont relus, et ce qui se passe quand un prix ou une règle de date est signalé faux." lang={lang} noindex={true} breadcrumbs={[{ label: 'Charte éditoriale' }]} showAuthor={false}>
+<PageLayout dateMaj={DATE_TEXTE} title={`Charte éditoriale – ${SITE_NAMES[lang]}`} description="D’où viennent les prix du contrôle technique publiés ici, qui en répond, à quel rythme ils sont relus, et ce qui se passe quand un prix ou une règle de date est signalé faux." lang={lang} noindex={true} breadcrumbs={[{ label: 'Charte éditoriale' }]} showAuthor={false}>
   <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Charte éditoriale et politique de correction</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Un prix périmé envoie un automobiliste dans un centre plus cher qu’annoncé ; une date de contre-visite fausse lui fait repasser un contrôle complet. Voici d’où viennent nos données et ce que nous faisons quand l’une d’elles est fausse.</p>
@@ -23,6 +23,6 @@ const lang = 'fr';
     <h2>Traitement des erreurs</h2>
     <ol><li>Vérification contre la source primaire.</li><li>Correction du code ou des paramètres, ajout d’un test ; un prix faux dans le fichier de l’administration est signalé, pas réécrit.</li><li>Nouvelle date sur les pages concernées.</li></ol>
     <h2>Indépendance</h2><p>Aucun lien commercial avec un centre, un réseau ou une plateforme de réservation. L’ordre de la liste est celui du prix puis de la distance. Toute relation commerciale serait indiquée dans le texte.</p>
-    <p>Voir aussi la <a href={route('method', lang)}>méthode</a>. Version : {LAST_UPDATED}.</p>
+    <p>Voir aussi la <a href={route('method', lang)}>méthode</a>. Version : {DATE_TEXTE}.</p>
   </div>
 </PageLayout>

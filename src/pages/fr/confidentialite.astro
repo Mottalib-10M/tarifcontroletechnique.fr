@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import LegalIdentity from '../../components/LegalIdentity.astro';
-import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
+import { CLARITY_ID, CONTACT_EMAIL, GA4_ID, DATE_TEXTE, LEGAL, SITE_NAMES, SITE_URL } from '../../data/site-config';
 import { route } from '../../i18n/routes';
 const lang = 'fr';
 const title = `Politique de confidentialité – ${SITE_NAMES[lang]}`;
@@ -10,7 +10,7 @@ const description = GA4_ID ? 'Mesure d’audience Google Analytics avec cookies,
 {/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas
      retoucher à la main : relancer le script. Un passage propre au site se garde entre
      les marqueurs site:debut et site:fin. */}
-<PageLayout title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Confidentialité' }]} showAuthor={false}>
+<PageLayout dateMaj={DATE_TEXTE} title={title} description={description} lang={lang} noindex={true} breadcrumbs={[{ label: 'Confidentialité' }]} showAuthor={false}>
   <header slot="bandeau"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Politique de confidentialité</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Cette page décrit les traitements de données personnelles liés à l’utilisation de {SITE_URL}, conformément aux articles 12 à 14 du règlement (UE) 2016/679 (RGPD) et à la loi n° 78-17 du 6 janvier 1978 modifiée.</p>
@@ -48,6 +48,6 @@ const description = GA4_ID ? 'Mesure d’audience Google Analytics avec cookies,
     <p>Vous pouvez introduire une réclamation auprès de l’autorité de contrôle : {LEGAL.supervisoryAuthority} (<a href={LEGAL.supervisoryAuthorityUrl} rel="nofollow noopener" target="_blank">{LEGAL.supervisoryAuthorityUrl}</a>).</p>
     <h2>7. Pas de décision automatisée</h2>
     <p>Le résultat d’un calcul est une estimation faite à votre demande, sur vos saisies, dans votre navigateur. Il ne produit aucun effet juridique et n’est pas une décision automatisée au sens de l’article 22 du RGPD. Aucun profilage n’est pratiqué.</p>
-    <p>Voir aussi la page <a href={route('cookies', lang)}>cookies</a>. Dernière mise à jour : {LAST_UPDATED}.</p>
+    <p>Voir aussi la page <a href={route('cookies', lang)}>cookies</a>. Dernière mise à jour : {DATE_TEXTE}.</p>
   </div>
 </PageLayout>

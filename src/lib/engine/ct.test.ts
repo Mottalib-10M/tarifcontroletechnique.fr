@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import * as M from './index';
 import stats from '../../data/ct/stats.json';
 import villes from '../../data/ct/villes.json';
+import { depLe, depDe, DEPARTEMENTS } from '../../data/ct/departements';
 
-describe('voiture (F33354)', () => {
+describe('voiture (F2878)', () => {
   it('1er contrôle : mise en circulation le 1er octobre 2022 → entre le 1er avril et le 30 septembre 2026', () => {
     expect(M.premierControleVoiture('2022-10-01')).toEqual({ debut: '2026-04-01', fin: '2026-09-30' });
   });
@@ -21,6 +22,20 @@ describe('voiture (F33354)', () => {
     expect(M.echeanceVoiture('2022-10-01', null, '2026-10-21')).toMatchObject({ type: 'premier', fin: '2026-09-30' });
     expect(M.echeanceVoiture('2018-03-10', '2025-05-14', '2026-10-21')).toMatchObject({ type: 'periodique', fin: '2027-05-13' });
   });
+});
+describe('mini-simulateurs au mois près (audit du 2026-12-10)', () => {
+  it('voiture de décembre 2022, sans contrôle, au 2026-12-09 : pas en retard, limite en décembre 2026', () => {
+    const e = M.echeanceVoiture(M.finMois(2022, 12), null, '2026-12-09');
+    expect(e.jours).toBeGreaterThanOrEqual(0);
+    expect(e.fin.slice(0, 7)).toBe('2026-12');
+  });
+  it('voiture de mars 2022 : limite en mars 2026', () => { expect(M.echeanceVoiture(M.finMois(2022, 3), null, '2026-12-09').fin.slice(0, 7)).toBe('2026-03'); });
+  it('camionnette contrôlée en mai 2025 : pollution de mars à mai 2026, prochain complet en mai 2027', () => {
+    const p = M.pollutionCamionnette(M.finMois(2025, 5));
+    expect([p.debut.slice(0, 7), p.fin.slice(0, 7)]).toEqual(['2026-03', '2026-05']);
+    expect(M.finValidite(M.finMois(2025, 5), 2).slice(0, 7)).toBe('2027-05');
+  });
+  it('moto de juin 2021 : limite en octobre 2026', () => { expect(M.premierControleDeuxRoues(M.finMois(2021, 6)).fin.slice(0, 7)).toBe('2026-10'); });
 });
 describe('camionnette (F33353)', () => {
   it('contrôle du 1er octobre 2025 → pollution entre le 1er août et le 30 septembre 2026', () => {
@@ -72,4 +87,14 @@ describe('prix : le moteur retrouve les chiffres publiés', () => {
   });
   it('commune isolée : le rayon s’élargit jusqu’à 5 centres', () => { expect(M.autour(centres, 44.35, 3.2, 'm', 1).length).toBe(5); });
   it('chaque ville à page a ses centres', () => { for (const v of Object.values(villes) as any[]) expect(v.liste.length).toBeGreaterThanOrEqual(10); });
+});
+describe('départements avec article', () => {
+  it('le, la, l’, les, sans article', () => {
+    expect([depDe('45'), depDe('09'), depDe('33'), depDe('40'), depDe('75'), depDe('34'), depDe('31'), depDe('974')]).toEqual(['du Loiret', 'de l’Ariège', 'de la Gironde', 'des Landes', 'de Paris', 'de l’Hérault', 'de la Haute-Garonne', 'de La Réunion']);
+    expect(depLe('01')).toBe('l’Ain');
+  });
+  it('chaque département a un genre, sauf Paris, Mayotte et La Réunion', () => {
+    const sans = Object.keys(DEPARTEMENTS).filter((d) => depLe(d) === DEPARTEMENTS[d]);
+    expect(sans.sort()).toEqual(['75', '974', '976']);
+  });
 });

@@ -1,5 +1,6 @@
 /** Configuration centrale du site (générée par new-site.py). */
 import FICHIER from './ct/fichier.json';
+import DATE_MAJ from './date-maj.json';
 export const SITE_URL = "https://tarifcontroletechnique.fr";
 // Partie du nom en couleur dans l'en-tete ('' = aucune).
 export const BRAND_ACCENT = 'Contrôle Technique';
@@ -15,6 +16,12 @@ export const YEAR = 2026;
 export const SITE_FOUNDED = '2026';
 /** Date du fichier DGCCRF lu au dernier build (relu chaque jour par scripts/update-data.mjs) : c'est la date affichée sur chaque page. */
 export const LAST_UPDATED: string = FICHIER.fichier;
+/** Date du dernier vrai changement du texte (scripts/date-maj.mjs, tirée de git, relevés de prix exclus) : guides de règles, à propos, pages légales (MASTERFACTORY IV.8.2). */
+/** Année du fichier des prix affiché : la mention « Prix déclarés <année> » du pied suit le fichier, pas la constante YEAR. */
+export const ANNEE_FICHIER = Number(FICHIER.fichier.slice(0, 4));
+export const DATE_TEXTE: string = DATE_MAJ.date;
+/** Mise en ligne du site : datePublished des pages d'origine. */
+export const SITE_LAUNCH = '2026-10-23';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"fr": "Éditeur d'un comparateur neutre des prix du contrôle technique, centre par centre, sans réservation", "en": "Publisher of a neutral comparison of French contrôle technique prices, centre by centre, with no booking"};
 export const AUTHOR_DESC: Record<string, string> = {"fr": "Radif Partners relit chaque jour le fichier des tarifs que les quelque 6 000 centres agréés déclarent à la DGCCRF, calcule la moyenne et la médiane de chaque commune et de chaque département, et montre le centre le moins cher autour de vous, sans prendre de rendez-vous ni de commission.", "en": "Radif Partners reads the price file that France's 6,000-odd approved inspection centres declare to the DGCCRF every day, works out the average and median of each commune and département, and shows the cheapest centre near you, with no booking and no commission."};

@@ -3,7 +3,7 @@ import { displayDate } from '../lib/format';
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { consentStrings } from '../data/consent-strings';
-import { SITE_URL, YEAR, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, BRAND_ACCENT, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
+import { SITE_URL, ANNEE_FICHIER, LAST_UPDATED, BING_VERIFY_CODE, GOOGLE_VERIFY_CODE, CONSENT_MODE, GA4_ID, CLARITY_ID, THEME_COLOR, AUTHOR_NAME, SITE_NAMES, BRAND_ACCENT, LANG_TAGS, OG_LOCALES, LOGO_SYMBOL } from '../data/site-config';
 import { t } from '../i18n/ui';
 import { altPaths, route, LOCALES, DEFAULT_LOCALE, type Locale } from '../i18n/routes';
 import { navCategories, navDirect, footerColumns, popularLinks } from '../i18n/nav';
@@ -171,9 +171,9 @@ const bandeau = Astro.slots.has('bandeau') ? (await Astro.slots.render('bandeau'
         {popular.length > 0 && (<div class="mt-8 border-t border-navy-200 pt-6"><h2 class="mb-2 text-sm font-semibold text-navy-900">{ui.footerPopular}</h2><p class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-navy-600">{popular.map((p) => <a href={p.href} class="hover:text-navy-900">{p.label}</a>)}</p></div>)}
         <div class="mt-8 border-t border-navy-200 pt-8">
           <div class="flex flex-col items-center gap-2 text-center text-sm text-navy-500">
-            <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {YEAR}</span></p>
+            <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {ANNEE_FICHIER}</span></p>
             <p>{ui.footerBrowser}</p>
-            <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
+            <p>{ui.asOf} {ANNEE_FICHIER}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-navy-900">{consentStrings(lang).manage}</button></p>}
           </div>

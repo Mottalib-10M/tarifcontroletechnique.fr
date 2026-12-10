@@ -14,6 +14,7 @@ export default defineGuide({
   id: 'quand-faire-controle-technique',
   group: 'regles',
   order: 1,
+  dateTexte: true,
   mini: 'echeance',
   related: ['contre-visite', 'controle-technique-moto', 'controle-technique-vente', 'controle-technique-camping-car', 'controle-technique-collection'],
   sources: ['spVoiture', 'spDeuxRoues', 'spCamionnette', 'spCollection', 'spDispense', 'codeR323'],
@@ -43,7 +44,7 @@ export default defineGuide({
 <h2>Après un contrôle défavorable</h2>
 <p>Si le contrôle relève une défaillance majeure ou critique, une contre-visite est obligatoire dans les deux mois. Quand elle est favorable, la validité de deux ans court depuis la date du contrôle d’origine. La page ${h.a('contre-visite', 'contre-visite')} donne la date limite selon votre cas et les prix déclarés, ${h.prix(n.cv.min.med)} à ${h.prix(n.cv.max.med)} en médiane.</p>
 <h2>Motos, scooters, quads : le calendrier depuis 2024</h2>
-<p>Le contrôle technique des véhicules de catégorie L (deux-roues, tricycles, quadricycles et voiturettes à moteur) est obligatoire depuis le 15 avril 2024. Il a été échelonné selon l’année de mise en circulation : les véhicules les plus anciens devaient être contrôlés en 2024 ou 2025 et sont donc en retard s’ils ne l’ont pas été. Pour ceux de 2020 et 2021, le contrôle se fait en 2026, dans les quatre mois qui suivent la date anniversaire ; une moto mise en circulation le 12 mai 2021 doit ainsi passer avant le ${h.date(e.m1.fin)}. Depuis 2022, la règle est celle de la voiture avec cinq ans au lieu de quatre : une moto du 8 février 2023 doit passer entre le ${h.date(e.m2.debut!)} et le ${h.date(e.m2.fin)}. Ensuite, le contrôle se renouvelle tous les ${h.num(h.P.deux_roues.validite_favorable_ans)} ans.</p>
+<p>Le contrôle technique des véhicules de catégorie L (deux-roues, tricycles, quadricycles et voiturettes à moteur) est obligatoire depuis le 15 avril 2024. Il a été échelonné selon l’année de mise en circulation : les véhicules les plus anciens devaient être contrôlés en 2024 ou 2025 et sont donc en retard s’ils ne l’ont pas été. Pour ceux de 2020 et 2021, le contrôle relève du calendrier 2026, dans les quatre mois qui suivent la date anniversaire ; une moto mise en circulation le 12 mai 2021 a ainsi pour limite le ${h.date(e.m1.fin)}. Depuis 2022, la règle est celle de la voiture avec cinq ans au lieu de quatre : une moto du 8 février 2023 doit passer entre le ${h.date(e.m2.debut!)} et le ${h.date(e.m2.fin)}. Ensuite, le contrôle se renouvelle tous les ${h.num(h.P.deux_roues.validite_favorable_ans)} ans.</p>
 <!--mini:moto-->
 <p>Le détail des prix et des centres équipés pour les deux-roues, ${h.num(n.centresMoto)} en France, est sur la page ${h.a('controle-technique-moto', 'contrôle technique moto')}.</p>
 <h2>Camionnettes : un contrôle pollution chaque année</h2>
@@ -85,7 +86,7 @@ export default defineGuide({
 <h2>After a failed test</h2>
 <p>If the test finds a major or critical defect, a re-inspection is compulsory within two months. When it is a pass, the two-year validity runs from the date of the original test. The ${h.a('contre-visite', 're-inspection page')} gives the deadline for your case and the declared prices, ${h.prix(n.cv.min.med)} to ${h.prix(n.cv.max.med)} at the median.</p>
 <h2>Motorbikes, scooters, quads: the timetable since 2024</h2>
-<p>The contrôle technique for category L vehicles (two-wheelers, trikes, quads and microcars) has been compulsory since 15 April 2024. It was staggered by year of first registration: the oldest vehicles had to be tested in 2024 or 2025 and are therefore late if they have not been. Those from 2020 and 2021 are tested in 2026, within four months after the anniversary date; a motorbike first registered on 12 May 2021 must be tested by ${h.date(e.m1.fin)}. From 2022, the car rule applies with five years instead of four: a motorbike from 8 February 2023 must be tested between ${h.date(e.m2.debut!)} and ${h.date(e.m2.fin)}. After that, the test is renewed every ${h.num(h.P.deux_roues.validite_favorable_ans)} years.</p>
+<p>The contrôle technique for category L vehicles (two-wheelers, trikes, quads and microcars) has been compulsory since 15 April 2024. It was staggered by year of first registration: the oldest vehicles had to be tested in 2024 or 2025 and are therefore late if they have not been. Those from 2020 and 2021 fall under the 2026 timetable, within four months after the anniversary date; a motorbike first registered on 12 May 2021 has a deadline of ${h.date(e.m1.fin)}. From 2022, the car rule applies with five years instead of four: a motorbike from 8 February 2023 must be tested between ${h.date(e.m2.debut!)} and ${h.date(e.m2.fin)}. After that, the test is renewed every ${h.num(h.P.deux_roues.validite_favorable_ans)} years.</p>
 <!--mini:moto-->
 <p>Prices and the centres equipped for two-wheelers, ${h.num(n.centresMoto)} across France, are on the ${h.a('controle-technique-moto', 'motorcycle page')}.</p>
 <h2>Vans: an emissions check every year</h2>

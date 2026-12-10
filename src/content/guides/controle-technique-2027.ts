@@ -1,6 +1,6 @@
 import { defineGuide, type Helpers } from '../../lib/guide-types';
 
-/* 2027 : aucun texte nouveau sur les règles (fiches Service Public F33354 et F37538 vérifiées le 1er janvier 2026,
+/* 2027 : aucun texte nouveau sur les règles (fiches Service Public F2878 et F37538 vérifiées le 1er janvier 2026,
    relues le 2026-11-22). Les échéances 2027 sont calculées par le moteur à partir de ces règles ; les prix 2027
    n'existent pas encore (prix libres, déclarés par chaque centre) : la page donne les médianes du fichier du jour. */
 const N = (h: Helpers) => h.S.national;
@@ -16,6 +16,7 @@ export default defineGuide({
   id: 'controle-technique-2027',
   group: 'regles',
   order: 2,
+  dateTexte: true, publie: '2026-11-22',
   mini: 'echeance',
   related: ['quand-faire-controle-technique', 'controle-technique-moto', 'contre-visite', 'controle-technique-collection', 'departements'],
   sources: ['spVoiture', 'spDeuxRoues', 'spCollection', 'dataset', 'prixConso'],
@@ -50,7 +51,7 @@ ${h.table(['Véhicule', 'Contrôle dû en 2026', 'Contrôle dû en 2027'], [
   ['Deux-roues, premier contrôle', 'mise en circulation en 2020 ou 2021 (avant le 31/12/2026)', 'mise en circulation en 2022'],
   ['Deux-roues, renouvellement', 'aucun (premiers contrôles en 2024)', 'dernier contrôle en 2024'],
   ['Véhicule de collection', 'dernier contrôle en 2021', 'dernier contrôle en 2022'],
-], 'Échéances calculées à partir des fiches Service Public F33354 (voiture) et F37538 (deux-roues) ; la date limite tombe dans l’année indiquée, la fenêtre du premier contrôle peut s’ouvrir six mois plus tôt.', ['l', 'l', 'l'])}
+], 'Échéances calculées à partir des fiches Service Public F2878 (voiture) et F37538 (deux-roues) ; la date limite tombe dans l’année indiquée, la fenêtre du premier contrôle peut s’ouvrir six mois plus tôt.', ['l', 'l', 'l'])}
 <p>Sources : ${h.src('spVoiture')}, ${h.src('spDeuxRoues')}, ${h.src('spCollection')}.</p>
 <h2>Voitures : la génération 2023 et les contrôles de 2025</h2>
 <p>Une voiture neuve immatriculée en 2023 atteint ses quatre ans en 2027. La fenêtre de son premier contrôle s’ouvre six mois avant : pour une mise en circulation au 15 mai 2023, entre le ${h.date(e.v.debut)} et le ${h.date(e.v.fin)}. Une voiture immatriculée en décembre 2023 peut être contrôlée dès juin 2027 et a jusqu’en décembre 2027 ; une voiture de janvier 2023 peut l’être dès juillet 2026, mais sa date limite tombe aussi en 2027.</p>
@@ -104,7 +105,7 @@ ${h.table(['Vehicle', 'Due in 2026', 'Due in 2027'], [
   ['Two-wheeler, first test', 'first registered in 2020 or 2021 (by 31/12/2026)', 'first registered in 2022'],
   ['Two-wheeler, renewal', 'none (first tests in 2024)', 'last test in 2024'],
   ['Classic vehicle', 'last test in 2021', 'last test in 2022'],
-], 'Due dates worked out from Service Public pages F33354 (car) and F37538 (two-wheeler); the deadline falls in the year shown, and the first-test window can open six months earlier.', ['l', 'l', 'l'])}
+], 'Due dates worked out from Service Public pages F2878 (car) and F37538 (two-wheeler); the deadline falls in the year shown, and the first-test window can open six months earlier.', ['l', 'l', 'l'])}
 <p>Sources: ${h.src('spVoiture')}, ${h.src('spDeuxRoues')}, ${h.src('spCollection')}.</p>
 <h2>Cars: the 2023 generation and the 2025 tests</h2>
 <p>A new car registered in 2023 turns four in 2027. The window for its first test opens six months earlier: for a car first registered on 15 May 2023, between ${h.date(e.v.debut)} and ${h.date(e.v.fin)}. A car registered in December 2023 can be tested from June 2027 and has until December 2027; one from January 2023 can be tested from July 2026, but its deadline also falls in 2027.</p>

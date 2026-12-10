@@ -1,7 +1,7 @@
 {
-  "_lisezmoi": "Règles du contrôle technique des véhicules légers (catégories M1, N1 et L) appliquées par le moteur, lues sur les fiches Service Public vérifiées le 1er janvier 2026 (M1, N1, L, collection), le 23 janvier 2026 (dispenses) et le 23 janvier 2025 (vente), relevées le 2026-10-21. Les prix ne sont PAS ici : ils sont libres, déclarés par chaque centre à la DGCCRF et relus chaque jour par scripts/update-data.mjs (src/data/ct/stats.json). Les exemples datés des fiches sont des tests (src/lib/engine/ct.test.ts).",
+  "_lisezmoi": "Règles du contrôle technique des véhicules légers (catégories M1, N1 et L) appliquées par le moteur, lues sur les fiches Service Public vérifiées le 1er janvier 2026 (M1, N1, L, collection), le 23 janvier 2026 (dispenses) et le 30 octobre 2026 (vente), relues le 2026-12-10. Les prix ne sont PAS ici : ils sont libres, déclarés par chaque centre à la DGCCRF et relus chaque jour par scripts/update-data.mjs (src/data/ct/stats.json). Les exemples datés des fiches sont des tests (src/lib/engine/ct.test.ts).",
   "year": 2026,
-  "retrieved_at": "2026-10-21",
+  "retrieved_at": "2026-12-10",
   "valid_from": "2026-01-01",
   "valid_to": "2026-12-31",
   "voiture": {
@@ -58,7 +58,7 @@
       }
     },
     "spVoiture": {
-      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33354",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2878",
       "label": {
         "fr": "Service Public : contrôle technique d'une voiture (catégorie M1)",
         "en": "Service Public: contrôle technique of a car (category M1)"

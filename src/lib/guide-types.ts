@@ -63,6 +63,10 @@ export interface PageDef {
   vehicules?: import('./engine/ct').Key[];
   related: string[];
   sources: SourceKey[];
+  /** Guide de règles : la date « mis à jour » suit le texte (DATE_TEXTE), pas le fichier des prix du jour. */
+  dateTexte?: boolean;
+  /** Date de mise en ligne si la page est venue après le site (datePublished). */
+  publie?: string;
   fr: PageText;
   en: PageText;
 }

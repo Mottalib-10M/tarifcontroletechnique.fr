@@ -1,0 +1,6 @@
+[
+  {"page": "/fr/controle-technique-moto/", "chiffre": "Calendrier 2020-2021 des deux-roues clos le 31 décembre 2026 : relire la fiche F37538 (réécrite au 1er janvier) et vérifier que le mini moto passe en « déjà dû »", "source": "Service Public F37538", "relireLe": "2027-01-02"},
+  {"page": "/fr/quand-faire-controle-technique/", "chiffre": "Fiches Service Public F2878, F37538, F33353, F328 revérifiées chaque 1er janvier : exemples datés et règles", "source": "service-public.gouv.fr", "relireLe": "2027-01-05"},
+  {"page": "/fr/controle-technique-2027/", "chiffre": "Adoption formelle du paquet européen « contrôle technique » (accord provisoire du 2 décembre 2026)", "source": "Conseil de l'UE et Parlement européen, Journal officiel de l'UE", "relireLe": "2027-03-01"},
+  {"page": "/fr/", "chiffre": "Mention « Prix déclarés <année> » du pied de page au changement d'année (tirée de la date du fichier)", "source": "src/data/site-config.ts ANNEE_FICHIER", "relireLe": "2027-01-02"}
+]
