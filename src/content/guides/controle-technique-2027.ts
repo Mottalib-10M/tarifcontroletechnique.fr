@@ -19,7 +19,7 @@ export default defineGuide({
   dateTexte: true, publie: '2026-11-22',
   mini: 'echeance',
   related: ['quand-faire-controle-technique', 'controle-technique-moto', 'contre-visite', 'controle-technique-collection', 'departements'],
-  sources: ['spVoiture', 'spDeuxRoues', 'spCollection', 'dataset', 'prixConso'],
+  sources: ['spVoiture', 'spDeuxRoues', 'spCollection', 'dataset', 'prixConso', 'ueAccordCT'],
   fr: {
     slug: 'controle-technique-2027',
     nav: 'Contrôle technique 2027',
@@ -39,6 +39,7 @@ export default defineGuide({
         { q: 'Le prix du contrôle technique augmente-t-il en 2027 ?', a: `Personne ne le fixe : le prix est libre et chaque centre le déclare à la DGCCRF quand il le change. Aucune hausse générale n’est annoncée. Le fichier public du ${h.date(h.S.meta.fichier)} donne une médiane de ${h.prix(n.s.e.med)} pour une voiture à essence, avec un centre sur dix à ${h.prix(n.s.e.p10)} ou moins ; seuls ${h.pct(n.misAJour2026, 0)} des centres ont mis à jour leur fiche en 2026.` },
         { q: 'Ma moto de 2021 n’est pas encore contrôlée : que se passe-t-il en 2027 ?', a: `Le calendrier des deux-roues mis en circulation en 2020 et 2021 impose le premier contrôle en 2026, au plus tard quatre mois après la date anniversaire et jamais après le 31 décembre 2026. Une moto du 20 novembre 2021 devait passer avant le ${h.date(e.m21.fin)}. En 2027 elle est en retard : contrôle à faire sans attendre, amende forfaitaire de ${h.eur(h.P.sanctions.amende_forfaitaire)} si elle est contrôlée sur la route.` },
         { q: 'Les motos contrôlées en 2024 repassent-elles en 2027 ?', a: `Oui. Un contrôle favorable d’un deux-roues vaut ${h.num(h.P.deux_roues.validite_favorable_ans)} ans : une moto contrôlée le 5 septembre 2024 doit repasser au plus tard le ${h.date(e.m24)}. Les véhicules mis en circulation avant 2017, qui devaient être contrôlés en 2024, forment donc la première vague des renouvellements en 2027.` },
+        { q: 'Y a-t-il un nouveau contrôle technique en 2027 ?', a: `Pas en France au 1er janvier 2027 : les fiches Service Public restent celles du 1er janvier 2026. Le « nouveau contrôle technique » dont on parle est une révision européenne : le Conseil et le Parlement européen ont conclu un accord provisoire le 2 décembre 2026. Il ajoute le contrôle des aides à la conduite et renonce au contrôle plus fréquent des voitures de plus de dix ans. Il doit encore être adopté, puis transposé en droit français avant de s’appliquer.` },
       ];
     },
     body: (h) => {
@@ -53,6 +54,15 @@ ${h.table(['Véhicule', 'Contrôle dû en 2026', 'Contrôle dû en 2027'], [
   ['Véhicule de collection', 'dernier contrôle en 2021', 'dernier contrôle en 2022'],
 ], 'Échéances calculées à partir des fiches Service Public F2878 (voiture) et F37538 (deux-roues) ; la date limite tombe dans l’année indiquée, la fenêtre du premier contrôle peut s’ouvrir six mois plus tôt.', ['l', 'l', 'l'])}
 <p>Sources : ${h.src('spVoiture')}, ${h.src('spDeuxRoues')}, ${h.src('spCollection')}.</p>
+<h2>Le « nouveau contrôle technique » européen : ce qui est décidé</h2>
+<p>La révision des règles européennes du contrôle technique (directive 2014/45/UE) a franchi une étape le 2 décembre 2026 : le Conseil de l’UE et le Parlement européen ont conclu un accord provisoire sur le « paquet contrôle technique », selon le ${h.src('ueAccordCT', 'communiqué du Conseil')}. Ce qui en ressort pour un automobiliste :</p>
+<ul>
+<li>pas de contrôle annuel pour les voitures de plus de dix ans : la hausse de fréquence proposée par la Commission a été retirée du texte ;</li>
+<li>les aides à la conduite (freinage d’urgence, maintien dans la voie…) entrent dans le contrôle périodique et dans les contrôles sur route ;</li>
+<li>passer le contrôle dans un autre pays de l’UE que celui d’immatriculation devient plus simple ;</li>
+<li>la mesure à distance des émissions au bord des routes ne devient pas obligatoire dans toute l’Union.</li>
+</ul>
+<p>Rien de cela ne s’applique au 1er janvier 2027. L’accord doit encore être approuvé par le Conseil et le Parlement, puis la directive devra être transposée en droit français par décret ou arrêté publié au Journal officiel. En 2027, le contrôle reste celui décrit plus haut ; cette page sera mise à jour à l’adoption du texte.</p>
 <h2>Voitures : la génération 2023 et les contrôles de 2025</h2>
 <p>Une voiture neuve immatriculée en 2023 atteint ses quatre ans en 2027. La fenêtre de son premier contrôle s’ouvre six mois avant : pour une mise en circulation au 15 mai 2023, entre le ${h.date(e.v.debut)} et le ${h.date(e.v.fin)}. Une voiture immatriculée en décembre 2023 peut être contrôlée dès juin 2027 et a jusqu’en décembre 2027 ; une voiture de janvier 2023 peut l’être dès juillet 2026, mais sa date limite tombe aussi en 2027.</p>
 <p>Pour les contrôles périodiques, la date limite est la veille de l’anniversaire du dernier contrôle favorable : un contrôle passé le 10 juin 2025 est valable jusqu’au ${h.date(e.v25)}. Le mini-simulateur en haut de page fait ce calcul pour votre voiture.</p>
@@ -93,6 +103,7 @@ ${h.table(['Contrôle', 'Médiane', '1 centre sur 10 à', 'Centres'], [
         { q: 'Will the contrôle technique cost more in 2027?', a: `Nobody sets the price: it is free, and each centre declares it to the DGCCRF when it changes. No general rise has been announced. The public file of ${h.date(h.S.meta.fichier)} gives a median of ${h.prix(n.s.e.med)} for a petrol car, with one centre in ten at ${h.prix(n.s.e.p10)} or less; only ${h.pct(n.misAJour2026, 0)} of centres updated their record in 2026.` },
         { q: 'My 2021 motorcycle has not been tested yet: what happens in 2027?', a: `Two-wheelers first registered in 2020 and 2021 had to take their first test in 2026, at the latest four months after the anniversary and never after 31 December 2026. A motorcycle from 20 November 2021 was due by ${h.date(e.m21.fin)}. In 2027 it is overdue: get it tested now, as a roadside check means a fixed fine of ${h.eur(h.P.sanctions.amende_forfaitaire)}.` },
         { q: 'Are motorcycles tested in 2024 due again in 2027?', a: `Yes. A pass for a two-wheeler lasts ${h.num(h.P.deux_roues.validite_favorable_ans)} years: a motorcycle tested on 5 September 2024 must be tested again by ${h.date(e.m24)}. Vehicles first registered before 2017, which had to be tested in 2024, are therefore the first wave of renewals in 2027.` },
+        { q: 'Is there a new contrôle technique in 2027?', a: `Not in France on 1 January 2027: the Service Public pages are still those of 1 January 2026. The “new contrôle technique” in the news is an EU revision: the Council and the European Parliament reached a provisional agreement on 2 December 2026. It adds checks of driver assistance systems and drops the plan for more frequent tests of cars over ten years old. It still has to be adopted, then written into French law, before it applies.` },
       ];
     },
     body: (h) => {
@@ -107,6 +118,15 @@ ${h.table(['Vehicle', 'Due in 2026', 'Due in 2027'], [
   ['Classic vehicle', 'last test in 2021', 'last test in 2022'],
 ], 'Due dates worked out from Service Public pages F2878 (car) and F37538 (two-wheeler); the deadline falls in the year shown, and the first-test window can open six months earlier.', ['l', 'l', 'l'])}
 <p>Sources: ${h.src('spVoiture')}, ${h.src('spDeuxRoues')}, ${h.src('spCollection')}.</p>
+<h2>The “new contrôle technique” from the EU: what has been decided</h2>
+<p>The revision of the EU roadworthiness rules (Directive 2014/45/EU) moved forward on 2 December 2026: the Council of the EU and the European Parliament reached a provisional agreement on the roadworthiness package, according to the ${h.src('ueAccordCT', 'Council press release')}. What it means for a driver:</p>
+<ul>
+<li>no yearly test for cars over ten years old: the Commission’s proposed increase in frequency was taken out of the text;</li>
+<li>driver assistance systems (emergency braking, lane keeping and the like) become part of the periodic test and of roadside checks;</li>
+<li>having a car tested in an EU country other than the one where it is registered becomes easier;</li>
+<li>remote sensing of exhaust emissions by the roadside does not become compulsory across the EU.</li>
+</ul>
+<p>None of this applies on 1 January 2027. The agreement still has to be approved by the Council and the Parliament, and the directive must then be written into French law by a decree or order in the Journal officiel. In 2027 the test stays as described above; this page will be updated once the text is adopted.</p>
 <h2>Cars: the 2023 generation and the 2025 tests</h2>
 <p>A new car registered in 2023 turns four in 2027. The window for its first test opens six months earlier: for a car first registered on 15 May 2023, between ${h.date(e.v.debut)} and ${h.date(e.v.fin)}. A car registered in December 2023 can be tested from June 2027 and has until December 2027; one from January 2023 can be tested from July 2026, but its deadline also falls in 2027.</p>
 <p>For periodic tests, the deadline is the day before the anniversary of the last pass: a test passed on 10 June 2025 is valid until ${h.date(e.v25)}. The mini calculator at the top does this sum for your car.</p>

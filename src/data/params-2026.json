@@ -64,6 +64,13 @@
         "en": "Service Public: contrôle technique of a car (category M1)"
       }
     },
+    "ueAccordCT": {
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/02/roadworthiness-package-council-and-parliament-agree-on-updated-eu-rules-on-inspections-of-vehicles-and-their-registration/",
+      "label": {
+        "fr": "Conseil de l'UE, communiqué du 2 décembre 2026 (en anglais) : accord provisoire sur le paquet contrôle technique",
+        "en": "Council of the EU, press release of 2 December 2026: provisional agreement on the roadworthiness package"
+      }
+    },
     "spDeuxRoues": {
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F37538",
       "label": {
