@@ -156,10 +156,10 @@
       }
     },
     "histovec": {
-      "url": "https://histovec.interieur.gouv.fr/",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R52957",
       "label": {
-        "fr": "HistoVec : historique administratif d'un véhicule (ministère de l'Intérieur)",
-        "en": "HistoVec: administrative history of a vehicle (Ministry of the Interior)"
+        "fr": "HistoVec : historique administratif d'un véhicule, accès par Service Public (ministère de l'Intérieur)",
+        "en": "HistoVec: administrative history of a vehicle, reached through Service Public (Ministry of the Interior)"
       }
     },
     "spCession": {
